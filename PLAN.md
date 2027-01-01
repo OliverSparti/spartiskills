@@ -83,6 +83,7 @@ spartiskills/
     .claude-plugin/plugin.json
     .mcp.json                     Sparti MCP (remote, HTTP)
     catalog.json                  every skill: where it runs, what it needs
+    account.md                    shared rules for paid runs and blocked accounts
     skills/
       go/SKILL.md                 the gateway
       setup/SKILL.md              /sparti, sign-in, dependency check
@@ -95,7 +96,7 @@ spartiskills/
       media.mjs                   local media editing
       setup.mjs                   checks, and installs after approval
     templates/sparti/SKILL.md     copied to ~/.claude/skills/sparti/
-  tests/
+  tests/                          media scripts and plugin layout
   .github/workflows/check.yml     manifest, tests, supplier-name scan
 ```
 
@@ -175,6 +176,8 @@ This repo cannot meet the goal alone. Release depends on these server changes:
 5. **Usage and price:** what each paid call costs, readable before it runs.
 
 ## 9. Phases
+
+Status at 0.2.0: the files for phases 1 to 3 are written. Not yet done: the server changes in section 8, and tests with a customer account, with a real speech model and on macOS.
 
 | Phase | Deliverable | Done when |
 |---|---|---|

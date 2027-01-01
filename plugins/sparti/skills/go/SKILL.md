@@ -20,7 +20,8 @@ If the Sparti tools are missing or ask for sign-in, still run local skills. Say 
 ## 2. Run
 
 - Local entry: use the matching skill (`sparti:video-edit`, `sparti:captions`, `sparti:media-convert`).
-- Sparti entry with `"available": false`, or anything outside the catalog: say it is not open in this version of the plugin, and stop. Do not run it through another Sparti tool.
+- Sparti entry: use the matching skill (`sparti:seo`, `sparti:research`). It confirms cost first and handles a blocked account.
+- Anything with `"available": false` or outside the catalog: say it is not open in this version of the plugin, and stop. Do not run it through another Sparti tool.
 
 ## Always
 

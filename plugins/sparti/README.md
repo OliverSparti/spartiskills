@@ -11,6 +11,10 @@ Sparti for Claude Code: one command that picks a skill and runs it.
 | `/sparti:video-edit` | Trim, merge, remove silences, change speed, reframe, add music |
 | `/sparti:captions` | Transcribe speech to SRT and burn captions in |
 | `/sparti:media-convert` | Convert and compress video, audio and images |
+| `/sparti:seo` | Keywords, rankings, competitors, site audit, reports, briefs (paid) |
+| `/sparti:research` | Read a link, or research a topic with sources (paid) |
+
+The paid skills need a Sparti account, plan and wallet balance, and ask before each run.
 
 ## Setup
 

@@ -3,7 +3,7 @@
     { "id": "video-edit", "title": "Video editing", "runs": "local", "needs": ["node", "ffmpeg"], "paid": false, "available": true },
     { "id": "captions", "title": "Captions", "runs": "local", "needs": ["node", "ffmpeg", "speech-model"], "paid": false, "available": true },
     { "id": "media-convert", "title": "Convert and compress", "runs": "local", "needs": ["node", "ffmpeg"], "paid": false, "available": true },
-    { "id": "seo", "title": "SEO", "runs": "sparti", "paid": true, "available": false },
-    { "id": "research", "title": "Web research", "runs": "sparti", "paid": true, "available": false }
+    { "id": "seo", "title": "SEO", "runs": "sparti", "paid": true, "available": true },
+    { "id": "research", "title": "Web research", "runs": "sparti", "paid": true, "available": true }
   ]
 }

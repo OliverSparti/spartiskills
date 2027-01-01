@@ -12,6 +12,11 @@ jobs:
           node-version: 22
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: node --test tests/*.test.mjs
+      - name: Validate the marketplace and plugin
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          claude plugin validate plugins/sparti
       - name: Supplier-name scan
         env:
           BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
