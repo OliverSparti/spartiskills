@@ -1,0 +1,12 @@
+{
+  "name": "spartiskills",
+  "description": "Sparti for Claude.",
+  "owner": { "name": "Sparti", "url": "https://sparti.ai" },
+  "plugins": [
+    {
+      "name": "sparti",
+      "source": "./plugins/sparti",
+      "description": "One Sparti command for local media skills and Sparti."
+    }
+  ]
+}

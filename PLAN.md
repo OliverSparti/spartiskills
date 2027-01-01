@@ -92,8 +92,8 @@ spartiskills/
       seo/SKILL.md                calls Sparti
       research/SKILL.md           calls Sparti
     scripts/
-      doctor.py                   what is installed, what is missing
-      install.py                  installs after approval
+      media.mjs                   local media editing
+      setup.mjs                   checks, and installs after approval
     templates/sparti/SKILL.md     copied to ~/.claude/skills/sparti/
   tests/
   .github/workflows/check.yml     manifest, tests, supplier-name scan
@@ -123,15 +123,15 @@ A catalog entry:
 
 | Skill | Does | Needs on the computer |
 |---|---|---|
-| video-edit | Trim, merge, remove silences, change speed, reframe to 9:16 or 1:1, add music | FFmpeg |
-| captions | Transcribe speech, write an SRT file, burn captions in | FFmpeg, Python, a local speech model |
-| media-convert | Convert and compress video, audio and images | FFmpeg |
+| video-edit | Trim, merge, remove silences, change speed, reframe to 9:16 or 1:1, add music | Node.js, FFmpeg |
+| captions | Transcribe speech, write an SRT file, burn captions in | Node.js, FFmpeg with its whisper filter, a local speech model |
+| media-convert | Convert and compress video, audio and images | Node.js, FFmpeg |
 
 Dependencies:
 
-- `doctor.py` runs before a skill and lists what is missing, with download size.
-- `install.py` asks first, then uses the system package manager (Windows, macOS, Linux).
-- Python packages and speech models go in `${CLAUDE_PLUGIN_DATA}`, so plugin updates keep them.
+- `setup.mjs check` lists what is missing, with download size.
+- `setup.mjs` asks first, then uses the system package manager (Windows, macOS, Linux).
+- Speech models go in `${CLAUDE_PLUGIN_DATA}`, so plugin updates keep them.
 - A skill never overwrites the source file.
 
 ### 6.2 Through Sparti (first release)
@@ -179,7 +179,7 @@ This repo cannot meet the goal alone. Release depends on these server changes:
 | Phase | Deliverable | Done when |
 |---|---|---|
 | 0 | Decisions in section 11; server changes in section 8 specified | Each has an owner and an answer |
-| 1 | Marketplace, plugin, MCP config, gateway, setup, doctor | A clean machine installs it, signs in, and `/sparti` maps a request |
+| 1 | Marketplace, plugin, MCP config, gateway, setup | A clean machine installs it, signs in, and `/sparti` maps a request |
 | 2 | video-edit, captions, media-convert | A sample video is cut and captioned on Windows and macOS with no media upload |
 | 3 | seo, research, blocked-call handling | A paying account gets results; an account without plan or balance gets the link |
 | 4 | Release checks and docs | All tests in section 10 pass |

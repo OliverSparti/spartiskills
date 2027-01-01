@@ -1,0 +1,27 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: node --test tests/*.test.mjs
+      - name: Supplier-name scan
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+        run: |
+          if [ -z "$BANNED_TERMS" ]; then
+            echo "::warning::BANNED_TERMS secret is not set, so the scan was skipped."
+            exit 0
+          fi
+          # BANNED_TERMS is a regex such as one|two. Matches are not printed.
+          if git grep -qiE "$BANNED_TERMS" -- .; then
+            echo "::error::A supplier name is in the repository."
+            exit 1
+          fi
