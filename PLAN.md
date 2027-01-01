@@ -205,6 +205,6 @@ Phase 2 does not depend on the server changes, so it can be built alongside them
 |---|---|
 | Is the $10 monthly, and does it include wallet credit? | Monthly plan, wallet topped up separately |
 | Do local skills need an account? | No, free. They are the way in |
-| License | MIT for this repo. Not added until confirmed |
+| License | Decided: MIT |
 | Repo owner | `OliverSparti` now, move to a Sparti organization before launch |
 | First paid skill | SEO |
