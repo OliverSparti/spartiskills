@@ -101,6 +101,12 @@ export function keepSegments(silences, duration, pad) {
   return keep;
 }
 
+// FFmpeg numbers subtitles from 0. SRT starts at 1, and some editors insist.
+export function renumber(srt) {
+  let n = 0;
+  return srt.replace(/^\d+(?=\r?\n\d\d:\d\d:\d\d,\d{3} -->)/gm, () => String((n += 1)));
+}
+
 function detectSilence(input, db, min) {
   const r = ffmpeg(['-i', input, '-vn', '-af', `silencedetect=noise=${db}dB:d=${min}`, '-f', 'null', '-']);
   const out = [];
@@ -281,7 +287,7 @@ const commands = {
         `aresample=16000,whisper=model=${modelName}:language=${language}:queue=10:destination=${tmpName}:format=srt`,
         '-f', 'null', '-'], { cwd: modelDir });
       if (!fs.existsSync(tmp) || !fs.statSync(tmp).size) throw new UserError('No speech was found.');
-      fs.copyFileSync(tmp, out, fs.constants.COPYFILE_EXCL);
+      fs.writeFileSync(out, renumber(fs.readFileSync(tmp, 'utf8')), { flag: 'wx' });
     } finally {
       fs.rmSync(tmp, { force: true });
     }

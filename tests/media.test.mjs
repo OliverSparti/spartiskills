@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { keepSegments, main, probe, seconds } from '../plugins/sparti/scripts/media.mjs';
+import { keepSegments, main, probe, renumber, seconds } from '../plugins/sparti/scripts/media.mjs';
 
 let dir;
 let clip;
@@ -41,6 +41,11 @@ test('times parse', () => {
 test('silences at both ends and in the middle are cut', () => {
   const keep = keepSegments([{ start: 0, end: 1 }, { start: 3, end: 5 }, { start: 9, end: Infinity }], 10, 0);
   assert.deepEqual(keep, [[1, 3], [5, 9]]);
+});
+
+test('subtitles are numbered from 1, and spoken numbers stay', () => {
+  const srt = '0\n00:00:00,000 --> 00:00:01,000\n2027\n\n1\n00:00:01,000 --> 00:00:02,000\nHi\n';
+  assert.equal(renumber(srt), '1\n00:00:00,000 --> 00:00:01,000\n2027\n\n2\n00:00:01,000 --> 00:00:02,000\nHi\n');
 });
 
 test('trim', () => near(probe(main(['trim', clip, '--start', '1', '--end', '3']).out).duration, 2));
