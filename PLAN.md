@@ -6,7 +6,7 @@ Install Sparti into Claude with one plugin. The user types `/sparti <what they w
 
 1. Maps the request to a Sparti skill, through the Sparti MCP.
 2. Runs it **locally** (on the user's computer) or **through Sparti's API**.
-3. When the account cannot use a paid skill, sends the user to the Sparti app to sign up, subscribe and add wallet balance.
+3. When the account cannot use a paid skill, sends the user to the Sparti app to subscribe and add wallet balance. Someone without an account is sent to [book a demo](https://sparti.ai/?demo=1).
 
 spartiskills is the front door to Sparti. It is not a copy of every Sparti skill.
 
@@ -160,6 +160,8 @@ The server answers a blocked call with one fixed shape:
 }
 ```
 
+There is no self sign-up. With `sign_in_required`, the gateway tells the user to sign in through `/mcp`, and gives the demo link to anyone without an account: `https://sparti.ai/?demo=1`.
+
 The gateway shows the message and the link, then stops. It does not retry, and it does not look for another way to get the same data.
 
 ## 8. Work needed in Sparti itself
@@ -169,7 +171,7 @@ This repo cannot meet the goal alone. Release depends on these server changes:
 1. **Customer profile for the MCP.** A signed-in customer sees only customer-safe skills, never admin or platform tools.
 2. **Sparti-only names.** Skill names, descriptions, schemas, results, errors and routing details returned to customers carry Sparti names only. The plugin cannot hide these, because Claude shows tool names and results to the user.
 3. **Blocked-call response** in the shape of section 7, on every paid skill.
-4. **Sign-up path** from the MCP sign-in screen for someone with no account.
+4. **Demo link** on the MCP sign-in screen for someone with no account.
 5. **Usage and price:** what each paid call costs, readable before it runs.
 
 ## 9. Phases

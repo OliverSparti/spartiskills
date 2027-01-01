@@ -10,3 +10,5 @@ Sparti for Claude. Type `/sparti` and Claude picks the right Sparti skill, then 
 |---|---|---|---|
 | Local | Your computer | The tools Sparti installs for you | Video editing, captions, media conversion |
 | Sparti | Sparti's API | A Sparti account, a plan and wallet balance | SEO, web research |
+
+No Sparti account yet? [Book a demo](https://sparti.ai/?demo=1).
