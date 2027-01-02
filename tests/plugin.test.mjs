@@ -52,5 +52,5 @@ test('manifests point at the plugin and the Sparti server', () => {
   const [listed] = json(root, '.claude-plugin', 'marketplace.json').plugins;
   assert.equal(path.resolve(root, listed.source), plugin);
   assert.equal(listed.name, json(plugin, '.claude-plugin', 'plugin.json').name);
-  assert.equal(json(plugin, '.mcp.json').mcpServers.sparti.url, 'https://api.sparti.ai/mcp');
+  assert.equal(json(plugin, '.mcp.json').mcpServers.sparti.url, 'https://api.sparti.ai/mcp/public');
 });

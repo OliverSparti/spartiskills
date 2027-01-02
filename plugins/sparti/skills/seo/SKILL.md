@@ -1,6 +1,6 @@
 ---
 name: seo
-description: SEO through Sparti. Keyword research, current rankings, competitors, site audit, content briefs and performance reports. Needs a Sparti account, plan and wallet balance.
+description: SEO through Sparti. Keyword research, current rankings, competitors, site audit and performance reports. Needs a Sparti account, plan and wallet balance.
 argument-hint: "[keywords, audit or report, and the site or topic]"
 ---
 
@@ -18,7 +18,6 @@ Run with the Sparti MCP tool `sparti_use_skill`:
 | Site audit | `action: "audit", url, mode: "quick"` (`"full"` covers more pages) |
 | Read a running audit | `action: "audit", audit_id` |
 | Performance report | `action: "report", period` |
-| Content briefs | `action: "briefs"` |
 
 - Ask only for what is missing. The site defaults to the brand's website.
 - Do not pass `engine` or `model`.

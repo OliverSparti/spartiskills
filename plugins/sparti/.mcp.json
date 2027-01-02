@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "sparti": { "type": "http", "url": "https://api.sparti.ai/mcp" }
+    "sparti": { "type": "http", "url": "https://api.sparti.ai/mcp/public" }
   }
 }

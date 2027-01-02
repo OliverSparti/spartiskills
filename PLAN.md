@@ -63,7 +63,7 @@ Gateway skill: read catalog.json + ask the Sparti MCP which skill fits
                                                     --> show the Sparti app link and stop
 ```
 
-The Sparti MCP is the server at `https://api.sparti.ai/mcp`, signed in once through `/mcp`.
+The Sparti MCP is the server at `https://api.sparti.ai/mcp/public`, signed in once through `/mcp`.
 
 Gateway steps:
 
@@ -103,7 +103,7 @@ spartiskills/
 `.mcp.json`:
 
 ```json
-{ "mcpServers": { "sparti": { "type": "http", "url": "https://api.sparti.ai/mcp" } } }
+{ "mcpServers": { "sparti": { "type": "http", "url": "https://api.sparti.ai/mcp/public" } } }
 ```
 
 A catalog entry:
@@ -139,7 +139,7 @@ Dependencies:
 
 | Skill | Does |
 |---|---|
-| seo | Keyword research, rankings, site audit, content briefs |
+| seo | Keyword research, rankings, site audit, reports |
 | research | Read a web page, research a topic with sources |
 
 Later candidates, one at a time: ad reports, website editing, CRM, image and video generation.
